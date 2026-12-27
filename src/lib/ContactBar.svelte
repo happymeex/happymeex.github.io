@@ -1,13 +1,11 @@
 <script lang="ts">
     import Instagram from "./icons/Instagram.svelte";
     import Email from "./icons/Email.svelte";
-    import Github from "./icons/Github.svelte";
     import Twitter from "./icons/Twitter.svelte";
     import LinkedIn from "./icons/LinkedIn.svelte";
 
     const icons = [
         { icon: Email, href: "mailto:maxwell.d.jiang@gmail.com" },
-        { icon: Github, href: "https://github.com/happymeex" },
         { icon: Instagram, href: "https://www.instagram.com/happy_meex/" },
         { icon: Twitter, href: "https://twitter.com/EC_Matrix" },
         {
