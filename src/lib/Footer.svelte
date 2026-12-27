@@ -8,7 +8,7 @@
         <Ornament isSeparator={false} />
     </div>
     <ContactBar />
-    <p>&copy; 2023 Maxwell Jiang</p>
+    <p>&copy; 2026 Maxwell Jiang</p>
 </footer>
 
 <style>

@@ -9,10 +9,11 @@
 
     const IG_URL = "https://instagram.com/happy_meex";
     const images = [
+        { file: "helstri.png", alt: "Portrait of two figures in warm sunlight" },
+        { file: "lalawag.png", alt: "Illustration of a blonde warrior with blades and crows" },
         { file: "horimiya.png", alt: "Man giving candy illustration" },
         { file: "xiao.png", alt: "Asian village nighttime illustration" },
         { file: "yelan.png", alt: "Asian village daytime illustration" },
-        { file: "zuko.jpg", alt: "Zuko fan art" },
         { file: "blu.png", alt: "Forest ninja illustration" },
         { file: "siblings.jpg", alt: "Forest river illustration" },
         { file: "hobie.png", alt: "Hobie Brown fan art" },
@@ -45,9 +46,11 @@
         traditional oil painting and sketching.
     </p>
     <p>
-        In the future, I may decide to make a separate website dedicated to my
-        art, but for now enjoy a sampling of my work below. You can also find me
-        on <a class="text-link" href={IG_URL} target="_blank">Instagram</a>.
+        Some of my favorite work is below. You can also find me on <a
+            class="text-link"
+            href={IG_URL}
+            target="_blank">Instagram</a
+        >.
     </p>
 </section>
 <div style="margin-top: var(--l)">

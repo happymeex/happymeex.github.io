@@ -8,14 +8,6 @@
     import Footer from "$lib/Footer.svelte";
     const sitePages = [
         {
-            title: "Resume",
-            href: "/resume",
-        },
-        {
-            title: "Code",
-            href: "/code",
-        },
-        {
             title: "Art",
             href: "/art",
         },

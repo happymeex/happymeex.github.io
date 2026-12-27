@@ -32,10 +32,7 @@
 
 <Seo title={"Maxwell Jiang \u2013 Writing"} />
 <section>
-    <p>
-        A blog is forthcoming! In the meantime, you can take a look at some math
-        I've written:
-    </p>
+    <p>Here is some math I've written:</p>
     <ul>
         {#each MATH as { title, href, description }}
             <li>

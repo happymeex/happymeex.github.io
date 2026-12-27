@@ -5,22 +5,22 @@
 <Seo title="Maxwell Jiang" />
 <section>
     <div id="text-wrapper">
+        <p class="headline">Hi, I'm Maxwell! I make software and art.</p>
         <p class="headline">
-            Hi, I'm Maxwell! I like designing and building new <b>software</b>,
-            <b>interfaces</b>, and <b>visuals</b>.
-        </p>
-        <p class="headline">
-            Currently, I'm a senior at MIT double-majoring in math and computer
-            science. In the past, I've been a software engineering intern, a
-            math researcher, and a painter. Regarding my work, I care a lot
-            about <i>elegance</i> and <i>clarity</i>.
+            Currently, I'm at Google DeepMind working on <a
+                class="text-link"
+                href="https://antigravity.google"
+                target="_blank">Antigravity</a
+            >. Before that, I worked at Windsurf, where I helped kickstart the
+            wave of agentic coding products. Earlier on, I studied math and
+            computer science at MIT, did math research, and painted.
         </p>
         <p class="headline">
             Feel free to <a
                 class="text-link"
                 href="mailto:maxwell.d.jiang@gmail.com"
                 target="_blank">reach out</a
-            >, especially if anything I like or do resonates with you, too!
+            > if anything here catches your eye.
         </p>
     </div>
     <div id="headshot-container">
@@ -37,9 +37,6 @@
     }
     p {
         margin: 0;
-    }
-    i {
-        font-family: var(--serif);
     }
     #text-wrapper {
         grid-area: text-wrapper;
@@ -59,9 +56,6 @@
     #headshot-container img {
         width: 16em;
         border-radius: 50%;
-    }
-    b {
-        font-weight: 600;
     }
     @media (max-width: 768px) {
         section {
