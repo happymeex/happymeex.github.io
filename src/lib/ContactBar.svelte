@@ -1,9 +1,9 @@
 <script lang="ts">
     import Instagram from "./icons/Instagram.svelte";
-    import Email from "$lib/icons/Email.svelte";
-    import Github from "$lib/icons/Github.svelte";
-    import Twitter from "$lib/icons/Twitter.svelte";
-    import LinkedIn from "$lib/icons/LinkedIn.svelte";
+    import Email from "./icons/Email.svelte";
+    import Github from "./icons/Github.svelte";
+    import Twitter from "./icons/Twitter.svelte";
+    import LinkedIn from "./icons/LinkedIn.svelte";
 
     const icons = [
         { icon: Email, href: "mailto:maxwell.d.jiang@gmail.com" },
@@ -18,8 +18,8 @@
 </script>
 
 <aside>
-    {#each icons as { icon, href }}
-        <a {href} target="_blank"><svelte:component this={icon} /></a>
+    {#each icons as { icon: Icon, href }}
+        <a {href} target="_blank"><Icon /></a>
     {/each}
 </aside>
 

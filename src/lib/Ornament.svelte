@@ -1,7 +1,13 @@
 <script lang="ts">
-    export let width: string = "200px";
-    export let color: string = "var(--separator-color)";
-    export let isSeparator: boolean = true;
+    let {
+        width = "200px",
+        color = "var(--separator-color)",
+        isSeparator = true,
+    }: {
+        width?: string;
+        color?: string;
+        isSeparator?: boolean;
+    } = $props();
 </script>
 
 <div

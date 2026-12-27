@@ -1,11 +1,15 @@
 <script lang="ts">
     import "@fontsource-variable/eb-garamond";
     import "@fontsource-variable/nunito-sans";
-    import { page } from "$app/stores";
-    import Layout from "$lib/Layout.svelte";
-    import NavLink from "$lib/NavLink.svelte";
-    import FlyInOut from "$lib/FlyInOut.svelte";
-    import Footer from "$lib/Footer.svelte";
+    import type { Snippet } from "svelte";
+    import { page } from "$app/state";
+    import Layout from "#lib/Layout.svelte";
+    import NavLink from "#lib/NavLink.svelte";
+    import FlyInOut from "#lib/FlyInOut.svelte";
+    import Footer from "#lib/Footer.svelte";
+
+    let { children }: { children: Snippet } = $props();
+
     const sitePages = [
         {
             title: "Art",
@@ -17,36 +21,45 @@
         },
     ];
     // Manage fly-in/fly-out animation for navigation betwixt pages
-    let contentReady = true; // false means the previous page's flyout animation is in progress
+    let contentReady = $state(true); // false means the previous page's flyout animation is in progress
     const getNavTrigger = (href: string) => {
         return () => {
-            const selected = $page.route.id === href;
+            const selected = page.route.id === href;
             if (!selected) contentReady = false;
         };
     };
 </script>
 
 <Layout>
-    <header slot="header">
-        <a id="name" href="/" on:click={getNavTrigger("/")}>Maxwell Jiang</a>
-        <span class="header-bullet">&bullet;</span>
-        <nav>
-            {#each sitePages as sitePage (sitePage.href)}
-                {@const selected = $page.route.id === sitePage.href}
-                <NavLink
-                    on:click={getNavTrigger(sitePage.href)}
-                    href={sitePage.href}
-                    {selected}>{sitePage.title}</NavLink
-                >
-            {/each}
-        </nav>
-    </header>
-    <main slot="main">
-        <FlyInOut ready={contentReady} onOutroEnd={() => (contentReady = true)}>
-            <slot />
-        </FlyInOut>
-    </main>
-    <Footer slot="footer" />
+    {#snippet header()}
+        <header>
+            <a id="name" href="/" onclick={getNavTrigger("/")}>Maxwell Jiang</a>
+            <span class="header-bullet">&bullet;</span>
+            <nav>
+                {#each sitePages as sitePage (sitePage.href)}
+                    <NavLink
+                        onclick={getNavTrigger(sitePage.href)}
+                        href={sitePage.href}
+                        selected={page.route.id === sitePage.href}
+                        >{sitePage.title}</NavLink
+                    >
+                {/each}
+            </nav>
+        </header>
+    {/snippet}
+    {#snippet main()}
+        <main>
+            <FlyInOut
+                ready={contentReady}
+                onOutroEnd={() => (contentReady = true)}
+            >
+                {@render children()}
+            </FlyInOut>
+        </main>
+    {/snippet}
+    {#snippet footer()}
+        <Footer />
+    {/snippet}
 </Layout>
 
 <style>

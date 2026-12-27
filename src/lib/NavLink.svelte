@@ -1,9 +1,20 @@
 <script lang="ts">
-    export let href: string;
-    export let selected: boolean;
+    import type { Snippet } from "svelte";
+
+    let {
+        href,
+        selected,
+        onclick,
+        children,
+    }: {
+        href: string;
+        selected: boolean;
+        onclick?: () => void;
+        children?: Snippet;
+    } = $props();
 </script>
 
-<a class:selected {href} on:click><slot /></a>
+<a class={{ selected }} {href} {onclick}>{@render children?.()}</a>
 
 <style>
     :root {

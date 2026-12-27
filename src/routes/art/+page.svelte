@@ -1,11 +1,10 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import Ornament from "$lib/Ornament.svelte";
+    import Ornament from "#lib/Ornament.svelte";
     import DetailedView from "./DetailedView.svelte";
-    import { screenMode } from "$lib/stores";
-    import Seo from "$lib/Seo.svelte";
+    import { screenMode } from "#lib/stores.ts";
+    import Seo from "#lib/Seo.svelte";
 
-    $: isDesktop = $screenMode === "desktop";
+    let isDesktop = $derived($screenMode === "desktop");
 
     const IG_URL = "https://instagram.com/happy_meex";
     const images = [
@@ -19,23 +18,15 @@
         { file: "hobie.png", alt: "Hobie Brown fan art" },
         { file: "homura.jpg", alt: "Homura fan art" },
     ];
-    let NUM_COLUMNS = 2;
-    let columns: { file: string; alt: string }[][] = [];
-    const numImages = images.length;
-    let numPerCol = Math.ceil(numImages / NUM_COLUMNS);
-    $: {
-        if (isDesktop) NUM_COLUMNS = 2;
-        else NUM_COLUMNS = 1;
-    }
-    $: {
-        columns = [];
-        numPerCol = Math.ceil(numImages / NUM_COLUMNS);
-        for (let i = 0; i < NUM_COLUMNS; i++) {
-            columns.push(images.slice(i * numPerCol, (i + 1) * numPerCol));
-        }
-    }
+    let NUM_COLUMNS = $derived(isDesktop ? 2 : 1);
+    let numPerCol = $derived(Math.ceil(images.length / NUM_COLUMNS));
+    let columns = $derived(
+        Array.from({ length: NUM_COLUMNS }, (_, i) =>
+            images.slice(i * numPerCol, (i + 1) * numPerCol)
+        )
+    );
 
-    let imageIndex: number | null = null;
+    let imageIndex = $state<number | null>(null);
 </script>
 
 <Seo title={"Maxwell Jiang \u2013 Art"} />
@@ -61,7 +52,7 @@
         <div class="column">
             {#each col as { file, alt }, j}
                 <button
-                    on:click={() => (imageIndex = i * numPerCol + j)}
+                    onclick={() => (imageIndex = i * numPerCol + j)}
                     disabled={!isDesktop}
                 >
                     <img src={`/art/${file}`} {alt} />
@@ -71,7 +62,7 @@
     {/each}
 </div>
 {#if isDesktop}
-    <DetailedView {images} {imageIndex} on:close={() => (imageIndex = null)} />
+    <DetailedView {images} {imageIndex} onclose={() => (imageIndex = null)} />
 {/if}
 
 <style>

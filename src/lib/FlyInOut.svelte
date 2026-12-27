@@ -1,16 +1,25 @@
 <script lang="ts">
+    import type { Snippet } from "svelte";
     import { fly } from "svelte/transition";
-    export let ready: boolean = false;
-    export let onOutroEnd: () => void;
+
+    let {
+        ready = false,
+        onOutroEnd,
+        children,
+    }: {
+        ready?: boolean;
+        onOutroEnd: () => void;
+        children?: Snippet;
+    } = $props();
     const ANIM_DURATION = 200;
 </script>
 
 {#if ready}
     <div
-        on:outroend={onOutroEnd}
+        onoutroend={onOutroEnd}
         in:fly={{ x: -50, duration: ANIM_DURATION }}
         out:fly={{ x: 50, duration: ANIM_DURATION }}
     >
-        <slot />
+        {@render children?.()}
     </div>
 {/if}

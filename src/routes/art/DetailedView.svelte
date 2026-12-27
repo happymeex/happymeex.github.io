@@ -1,18 +1,21 @@
 <script lang="ts">
-    import { createEventDispatcher, onMount } from "svelte";
     import { fade } from "svelte/transition";
-    export let images: Array<{ file: string; alt: string }>;
-    /** Index of image user clicked initially to open the large view. If `null`, viewer is closed. */
-    export let imageIndex: number | null;
 
-    let isMounted = false; // use this flag to separate SSR from CSR
+    let {
+        images,
+        imageIndex,
+        onclose,
+    }: {
+        images: Array<{ file: string; alt: string }>;
+        /** Index of image user clicked initially to open the large view. If `null`, viewer is closed. */
+        imageIndex: number | null;
+        onclose: () => void;
+    } = $props();
 
-    onMount(() => (isMounted = true));
+    let displacement = $state(0);
 
-    let displacement = 0;
-    const dispatch = createEventDispatcher();
     function closeModal() {
-        dispatch("close");
+        onclose();
     }
     function handleOverlayClick(e: MouseEvent) {
         if (e.target instanceof Element) {
@@ -40,26 +43,29 @@
         }
     }
 
-    $: {
+    $effect(() => {
         if (imageIndex !== null) {
-            // execute whenever user opens modal
             displacement = 0;
-            if (isMounted) window.addEventListener("keydown", handleKeyDown);
-        } else if (isMounted) {
-            window.removeEventListener("keydown", handleKeyDown);
+            window.addEventListener("keydown", handleKeyDown);
+            return () => window.removeEventListener("keydown", handleKeyDown);
         }
-    }
+    });
 
-    $: index = imageIndex !== null ? imageIndex + displacement : null;
+    let index = $derived(imageIndex !== null ? imageIndex + displacement : null);
     // attach click handler to modal overlay programmatically for web accessibility reasons
-    let modalOverlay: HTMLDivElement;
-    $: if (index !== null && modalOverlay) {
-        modalOverlay.addEventListener("click", handleOverlayClick, {
-            capture: true,
-        });
-    } else if (modalOverlay) {
-        modalOverlay.removeEventListener("click", handleOverlayClick);
-    }
+    let modalOverlay = $state<HTMLDivElement | null>(null);
+    $effect(() => {
+        if (index !== null && modalOverlay) {
+            const el = modalOverlay;
+            el.addEventListener("click", handleOverlayClick, {
+                capture: true,
+            });
+            return () =>
+                el.removeEventListener("click", handleOverlayClick, {
+                    capture: true,
+                });
+        }
+    });
 </script>
 
 {#if index !== null}
@@ -67,7 +73,7 @@
         class="overlay"
         transition:fade={{ duration: 200 }}
         bind:this={modalOverlay}
-        aria-modal
+        aria-modal="true"
     >
         {#each images as image, i}
             {#if index === i}
@@ -79,20 +85,20 @@
         <div class="nav-buttons">
             <div>
                 {#if index > 0}
-                    <button id="go-left" on:click={() => handleNav(-1)}
+                    <button id="go-left" onclick={() => handleNav(-1)}
                         >&#10094;</button
                     >
                 {/if}
             </div>
             <div>
                 {#if index < images.length - 1}
-                    <button id="go-right" on:click={() => handleNav(1)}
+                    <button id="go-right" onclick={() => handleNav(1)}
                         >&#10095;</button
                     >
                 {/if}
             </div>
         </div>
-        <button id="close-button" on:click={closeModal}>&times;</button>
+        <button id="close-button" onclick={closeModal}>&times;</button>
     </div>
 {/if}
 
