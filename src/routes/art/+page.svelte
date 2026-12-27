@@ -2,21 +2,14 @@
     import DetailedView from "./DetailedView.svelte";
     import { screenMode } from "#lib/stores.ts";
     import Seo from "#lib/Seo.svelte";
+    import type { PageData } from "./$types";
+
+    let { data }: { data: PageData } = $props();
+    let images = $derived(data.images);
 
     let isDesktop = $derived($screenMode === "desktop");
 
     const IG_URL = "https://instagram.com/happy_meex";
-    const images = [
-        { file: "helstri.png", alt: "Portrait of two figures in warm sunlight" },
-        { file: "lalawag.png", alt: "Illustration of a blonde warrior with blades and crows" },
-        { file: "horimiya.png", alt: "Man giving candy illustration" },
-        { file: "blu.png", alt: "Forest ninja illustration" },
-        { file: "siblings.jpg", alt: "Forest river illustration" },
-        { file: "hobie.png", alt: "Hobie Brown fan art" },
-        { file: "xiao.png", alt: "Asian village nighttime illustration" },
-        { file: "yelan.png", alt: "Asian village daytime illustration" },
-        { file: "homura.jpg", alt: "Homura fan art" },
-    ];
     let NUM_COLUMNS = $derived(isDesktop ? 2 : 1);
     let columns = $derived.by(() => {
         const indexed = images.map((img, idx) => ({ ...img, idx }));
@@ -46,12 +39,12 @@
 <div id="image-container" style={`--num-columns: ${NUM_COLUMNS}`}>
     {#each columns as col}
         <div class="column">
-            {#each col as { file, alt, idx }}
+            {#each col as { file, alt, width, height, idx }}
                 <button
                     onclick={() => (imageIndex = idx)}
                     disabled={!isDesktop}
                 >
-                    <img src={`/art/${file}`} {alt} />
+                    <img src={`/art/${file}`} {alt} {width} {height} />
                 </button>
             {/each}
         </div>
@@ -67,6 +60,8 @@
         margin: 0;
         border: none;
         background: none;
+        width: 100%;
+        display: block;
     }
     #image-container {
         --image-gap: var(--s);
@@ -83,6 +78,9 @@
     }
     #image-container img {
         width: 100%;
+        height: auto;
+        display: block;
+        background-color: #eeede6;
     }
     #image-container img:hover {
         cursor: pointer;
