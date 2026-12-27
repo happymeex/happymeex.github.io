@@ -1,12 +1,8 @@
 <script lang="ts">
     import ContactBar from "./ContactBar.svelte";
-    import Ornament from "./Ornament.svelte";
 </script>
 
 <footer>
-    <div class="ornament-holder">
-        <Ornament isSeparator={false} />
-    </div>
     <ContactBar />
     <p>&copy; 2026 Maxwell Jiang</p>
 </footer>
@@ -14,19 +10,24 @@
 <style>
     footer {
         width: 100%;
+        max-width: var(--content-width);
+        margin: 80px auto 0;
         box-sizing: border-box;
-        padding: var(--l) var(--m) 40px;
-        margin-bottom: 0;
-        margin-top: 80px;
+        padding: var(--xl) 0 40px;
+        border-top: 1px solid var(--separator-color);
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: var(--s);
     }
     p {
-        font-size: var(--m);
+        margin: 0;
+        font-size: 14px;
+        color: var(--gray);
     }
-
-    .ornament-holder {
-        margin-bottom: var(--xs);
+    @media (max-width: 768px) {
+        footer {
+            width: 90vw;
+        }
     }
 </style>

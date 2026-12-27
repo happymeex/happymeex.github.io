@@ -1,5 +1,4 @@
 <script lang="ts">
-    import Ornament from "#lib/Ornament.svelte";
     import DetailedView from "./DetailedView.svelte";
     import { screenMode } from "#lib/stores.ts";
     import Seo from "#lib/Seo.svelte";
@@ -11,20 +10,20 @@
         { file: "helstri.png", alt: "Portrait of two figures in warm sunlight" },
         { file: "lalawag.png", alt: "Illustration of a blonde warrior with blades and crows" },
         { file: "horimiya.png", alt: "Man giving candy illustration" },
-        { file: "xiao.png", alt: "Asian village nighttime illustration" },
-        { file: "yelan.png", alt: "Asian village daytime illustration" },
         { file: "blu.png", alt: "Forest ninja illustration" },
         { file: "siblings.jpg", alt: "Forest river illustration" },
         { file: "hobie.png", alt: "Hobie Brown fan art" },
+        { file: "xiao.png", alt: "Asian village nighttime illustration" },
+        { file: "yelan.png", alt: "Asian village daytime illustration" },
         { file: "homura.jpg", alt: "Homura fan art" },
     ];
     let NUM_COLUMNS = $derived(isDesktop ? 2 : 1);
-    let numPerCol = $derived(Math.ceil(images.length / NUM_COLUMNS));
-    let columns = $derived(
-        Array.from({ length: NUM_COLUMNS }, (_, i) =>
-            images.slice(i * numPerCol, (i + 1) * numPerCol)
-        )
-    );
+    let columns = $derived.by(() => {
+        const indexed = images.map((img, idx) => ({ ...img, idx }));
+        if (NUM_COLUMNS === 1) return [indexed];
+        const splitAt = 3;
+        return [indexed.slice(0, splitAt), indexed.slice(splitAt)];
+    });
 
     let imageIndex = $state<number | null>(null);
 </script>
@@ -44,15 +43,12 @@
         >.
     </p>
 </section>
-<div style="margin-top: var(--l)">
-    <Ornament />
-</div>
 <div id="image-container" style={`--num-columns: ${NUM_COLUMNS}`}>
-    {#each columns as col, i}
+    {#each columns as col}
         <div class="column">
-            {#each col as { file, alt }, j}
+            {#each col as { file, alt, idx }}
                 <button
-                    onclick={() => (imageIndex = i * numPerCol + j)}
+                    onclick={() => (imageIndex = idx)}
                     disabled={!isDesktop}
                 >
                     <img src={`/art/${file}`} {alt} />

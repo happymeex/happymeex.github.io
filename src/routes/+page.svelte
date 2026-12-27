@@ -5,8 +5,8 @@
 <Seo title="Maxwell Jiang" />
 <section>
     <div id="text-wrapper">
-        <p class="headline">Hi, I'm Maxwell! I make software and art.</p>
-        <p class="headline">
+        <p>Hi, I'm Maxwell! I make software and art.</p>
+        <p>
             Currently, I'm at Google DeepMind working on <a
                 class="text-link"
                 href="https://antigravity.google"
@@ -15,7 +15,7 @@
             wave of agentic coding products. Earlier on, I studied math and
             computer science at MIT, did math research, and painted.
         </p>
-        <p class="headline">
+        <p>
             Feel free to <a
                 class="text-link"
                 href="mailto:maxwell.d.jiang@gmail.com"
@@ -30,10 +30,11 @@
 
 <style>
     section {
-        margin-top: var(--l);
+        margin-top: var(--m);
         width: 100%;
         display: grid;
-        grid-template: "text-wrapper headshot";
+        grid-template: "text-wrapper headshot" / 1fr auto;
+        align-items: center;
     }
     p {
         margin: 0;
@@ -42,19 +43,18 @@
         grid-area: text-wrapper;
     }
     #text-wrapper p:not(:first-of-type) {
-        margin-top: var(--xl);
-    }
-    .headline {
-        font-size: 20px;
+        margin-top: var(--m);
     }
     #headshot-container {
         grid-area: headshot;
-        margin-left: var(--xl);
+        margin-left: var(--xxl);
         display: flex;
         justify-content: center;
     }
     #headshot-container img {
-        width: 16em;
+        width: 11.5em;
+        height: 11.5em;
+        object-fit: cover;
         border-radius: 50%;
     }
     @media (max-width: 768px) {

@@ -30,9 +30,9 @@
     ];
 </script>
 
-<Seo title={"Maxwell Jiang \u2013 Writing"} />
+<Seo title={"Maxwell Jiang \u2013 Misc"} />
 <section>
-    <p>Here is some math I've written:</p>
+    <p>Some math I've written:</p>
     <ul>
         {#each MATH as { title, href, description }}
             <li>
@@ -40,6 +40,19 @@
             </li>
         {/each}
     </ul>
+    <p class="projects">
+        A couple of older side projects I enjoyed building: a <a
+            class="text-link"
+            href="https://github.com/happymeex/npr-graphics"
+            target="_blank">non-photorealistic ray tracer</a
+        >
+        in C++ for cel-shaded and watercolor rendering, and
+        <a
+            class="text-link"
+            href="https://github.com/happymeex/gardenia"
+            target="_blank">Gardenia</a
+        >, a 2D platformer with my own art and music.
+    </p>
 </section>
 
 <style>
@@ -50,6 +63,9 @@
         font-weight: 600;
     }
     li:not(:first-of-type) {
-        margin-top: var(--xs);
+        margin-top: var(--s);
+    }
+    .projects {
+        margin-top: var(--xl);
     }
 </style>

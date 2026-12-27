@@ -18,7 +18,7 @@
 
 <style>
     :root {
-        --transition-time: 0.2s;
+        --transition-time: 0.1s;
     }
     a {
         text-decoration: none;

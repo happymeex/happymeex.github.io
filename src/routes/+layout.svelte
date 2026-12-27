@@ -16,8 +16,8 @@
             href: "/art",
         },
         {
-            title: "Writing",
-            href: "/writing",
+            title: "Misc",
+            href: "/misc",
         },
     ];
     // Manage fly-in/fly-out animation for navigation betwixt pages
@@ -78,12 +78,15 @@
         --xxl: 40px;
         --xxxl: 48px;
 
-        --text-font: 18px;
+        --text-font: 17px;
         --serif: "EB Garamond Variable", serif;
         --sans-serif: "Nunito Sans Variable", sans-serif;
-        --content-width: 900px;
+        --content-width: 720px;
         --background-color: #f9f9f3;
-        --separator-color: var(--off-black);
+        --separator-color: #deded6;
+    }
+    :global(html) {
+        scrollbar-gutter: stable;
     }
     :global(body) {
         margin: 0;
@@ -95,13 +98,10 @@
         font-weight: 400;
     }
     :global(li, p) {
-        font-weight: 300;
-        line-height: 1.3;
-        letter-spacing: 0.01em;
+        font-weight: 400;
+        line-height: 1.6;
     }
     :global(p) {
-        text-align: justify;
-        hyphens: auto;
         overflow-wrap: anywhere;
         font-size: var(--text-font);
     }
@@ -120,9 +120,9 @@
     }
     #name {
         color: black;
-        font-size: var(--xl);
+        font-size: 24px;
         font-weight: 700;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.015em;
         font-family: var(--sans-serif);
         text-decoration: none;
     }
@@ -130,19 +130,19 @@
         margin: auto;
         width: 100%;
         max-width: var(--content-width);
-        padding: var(--xl) 0;
+        padding: var(--xxl) 0 var(--xl);
         box-sizing: border-box;
         display: flex;
         align-items: baseline;
         gap: var(--l);
     }
     .header-bullet {
-        color: var(--gray);
+        color: var(--light-gray);
     }
     header nav {
         display: flex;
-        gap: var(--xl);
-        font-size: 20px;
+        gap: var(--l);
+        font-size: var(--text-font);
     }
     main {
         margin: auto;
